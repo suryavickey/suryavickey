@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GovJobsHub - Latest Government Job Notifications</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .notification-badge {
+            animation: bounce 1s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-white text-blue-600 p-2 rounded-lg">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold">GovJobsHub</h1>
+                        <p class="text-sm opacity-90">Your Gateway to Government Careers</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <button class="hover:text-yellow-300 transition-colors">🔔 Alerts</button>
+                    <button class="hover:text-yellow-300 transition-colors">📱 Mobile App</button>
+                    <button id="darkModeToggle" class="hover:text-yellow-300 transition-colors">🌙 Dark Mode</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-16 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-3">
+                <div class="flex space-x-6 overflow-x-auto">
+                    <button class="nav-btn text-blue-600 font-semibold border-b-2 border-blue-600 pb-1" data-section="home">🏠 Home</button>
+                    <button class="nav-btn text-gray-600 hover:text-blue-600 transition-colors pb-1" data-section="states">🗺️ States</button>
+                    <button class="nav-btn text-gray-600 hover:text-blue-600 transition-colors pb-1" data-section="categories">📂 Categories</button>
+                    <button class="nav-btn text-gray-600 hover:text-blue-600 transition-colors pb-1" data-section="qualifications">🎓 Qualifications</button>
+                    <button class="nav-btn text-gray-600 hover:text-blue-600 transition-colors pb-1" data-section="results">📋 Results</button>
+                    <button class="nav-btn text-gray-600 hover:text-blue-600 transition-colors pb-1" data-section="about">ℹ️ About</button>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <input type="text" id="searchInput" placeholder="Search jobs, departments, states..." class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-64">
+                    <button id="searchBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">🔍</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Home Section -->
+        <div id="homeSection" class="section">
+            <!-- Hero Banner -->
+            <div class="gradient-bg text-white rounded-2xl p-8 mb-8">
+                <div class="text-center">
+                    <h2 class="text-4xl font-bold mb-4">Latest Government Job Notifications</h2>
+                    <p class="text-xl mb-6 opacity-90">Daily updated official notifications from all states & central government</p>
+                    <div class="flex justify-center space-x-4">
+                        <button class="bg-yellow-400 text-gray-800 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition-colors">📧 Get Daily Alerts</button>
+                        <button class="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">📱 Join Telegram</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Filters -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+                <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                    🔍 Find Your Perfect Government Job
+                </h3>
+                <div class="grid md:grid-cols-4 gap-4 mb-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">🗺️ Select State</label>
+                        <select id="stateFilter" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">All States</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">📂 Select Category</label>
+                        <select id="categoryFilter" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">🎓 Select Qualification</label>
+                        <select id="qualificationFilter" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">All Qualifications</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">💰 Salary Range</label>
+                        <select id="salaryFilter" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">All Salaries</option>
+                            <option value="0-25000">Up to ₹25,000</option>
+                            <option value="25000-50000">₹25,000 - ₹50,000</option>
+                            <option value="50000-100000">₹50,000 - ₹1,00,000</option>
+                            <option value="100000+">Above ₹1,00,000</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center">
+                    <div class="flex space-x-3">
+                        <button id="applyFilters" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors font-semibold">
+                            🔍 Apply Filters
+                        </button>
+                        <button id="clearFilters" class="bg-gray-500 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition-colors">
+                            🗑️ Clear All
+                        </button>
+                    </div>
+                    <div id="filterResults" class="text-gray-600 font-semibold">
+                        Showing all jobs
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtered Jobs Display -->
+            <div id="filteredJobsSection" class="mb-8 hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800">🎯 Filtered Results</h3>
+                    <button id="showAllJobs" class="text-blue-600 hover:text-blue-800 font-semibold">Show All Jobs</button>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="filteredJobsGrid">
+                    <!-- Filtered job cards will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Today's Top Jobs -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 flex items-center">
+                        <span class="notification-badge mr-2">🔥</span>
+                        Today's Top Government Jobs
+                    </h3>
+                    <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm pulse-animation">LIVE</span>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="topJobsGrid">
+                    <!-- Job cards will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Quick State Links -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">🗺️ Browse Jobs by State</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4" id="stateLinksGrid">
+                    <!-- State links will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Newsletter Signup -->
+            <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-2xl p-8 text-center">
+                <h3 class="text-2xl font-bold mb-4">📧 Never Miss a Government Job!</h3>
+                <p class="mb-6 opacity-90">Get daily job alerts delivered straight to your inbox</p>
+                <div class="flex justify-center max-w-md mx-auto">
+                    <input type="email" id="newsletterEmail" placeholder="Enter your email address" class="flex-1 px-4 py-3 rounded-l-lg text-gray-800 focus:outline-none">
+                    <button id="subscribeBtn" class="bg-yellow-400 text-gray-800 px-6 py-3 rounded-r-lg font-semibold hover:bg-yellow-300 transition-colors">Subscribe</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- States Section -->
+        <div id="statesSection" class="section hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">🗺️ Jobs by State</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="statesGrid">
+                <!-- State cards will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Categories Section -->
+        <div id="categoriesSection" class="section hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">📂 Jobs by Category</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="categoriesGrid">
+                <!-- Category cards will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Qualifications Section -->
+        <div id="qualificationsSection" class="section hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">🎓 Jobs by Qualification</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="qualificationsGrid">
+                <!-- Qualification cards will be populated by JavaScript -->
+            </div>
+            
+            <!-- Qualification Guide -->
+            <div class="mt-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">📚 Qualification Guide</h3>
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-800 mb-4">🎯 How to Choose the Right Job</h4>
+                            <ul class="space-y-3 text-gray-600">
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-blue-600 font-bold">1.</span>
+                                    <span>Check your educational qualification against job requirements</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-blue-600 font-bold">2.</span>
+                                    <span>Verify age limits and relaxation criteria</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-blue-600 font-bold">3.</span>
+                                    <span>Review experience requirements if any</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-blue-600 font-bold">4.</span>
+                                    <span>Check for any specific skill or certification needs</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-800 mb-4">📋 Common Requirements</h4>
+                            <div class="space-y-3">
+                                <div class="bg-blue-50 p-3 rounded-lg">
+                                    <h5 class="font-semibold text-blue-800">Age Relaxation</h5>
+                                    <p class="text-blue-600 text-sm">SC/ST: +5 years, OBC: +3 years, PwD: +10 years</p>
+                                </div>
+                                <div class="bg-green-50 p-3 rounded-lg">
+                                    <h5 class="font-semibold text-green-800">Document Checklist</h5>
+                                    <p class="text-green-600 text-sm">Educational certificates, Caste certificate, Photo, Signature</p>
+                                </div>
+                                <div class="bg-purple-50 p-3 rounded-lg">
+                                    <h5 class="font-semibold text-purple-800">Application Tips</h5>
+                                    <p class="text-purple-600 text-sm">Apply early, double-check details, keep payment receipt</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="section hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">📋 Results & Admit Cards</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="resultsGrid">
+                <!-- Results cards will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <div id="aboutSection" class="section hidden">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">ℹ️ About GovJobsHub</h2>
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">🎯 Our Mission</h3>
+                            <p class="text-gray-600 mb-6">To provide daily updated official government job notifications across all states, categorized by region and department, with direct application links and comprehensive guidance.</p>
+                            
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">✨ Key Features</h3>
+                            <ul class="text-gray-600 space-y-2">
+                                <li>• Daily updated job notifications</li>
+                                <li>• State-wise job categorization</li>
+                                <li>• Direct official application links</li>
+                                <li>• Step-by-step application videos</li>
+                                <li>• Email & mobile alerts</li>
+                                <li>• Results & admit card updates</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">📞 Contact Us</h3>
+                            <div class="space-y-3 text-gray-600">
+                                <p>📧 Email: info@govjobshub.com</p>
+                                <p>📱 WhatsApp: +91 98765 43210</p>
+                                <p>📺 YouTube: GovJobsHub Official</p>
+                                <p>💬 Telegram: @GovJobsHubOfficial</p>
+                            </div>
+                            
+                            <div class="mt-6">
+                                <h4 class="font-semibold text-gray-800 mb-3">Follow Us:</h4>
+                                <div class="flex space-x-4">
+                                    <button class="bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 transition-colors">📘 Facebook</button>
+                                    <button class="bg-blue-400 text-white p-2 rounded-lg hover:bg-blue-500 transition-colors">🐦 Twitter</button>
+                                    <button class="bg-red-600 text-white p-2 rounded-lg hover:bg-red-700 transition-colors">📺 YouTube</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Job Detail Modal -->
+        <div id="jobModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-6">
+                        <h2 id="modalJobTitle" class="text-2xl font-bold text-gray-800"></h2>
+                        <button id="closeModal" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                    </div>
+                    <div id="modalJobContent">
+                        <!-- Job details will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">GovJobsHub</h3>
+                    <p class="text-gray-300">Your trusted source for government job notifications across India.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Latest Jobs</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Results</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Admit Cards</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Syllabus</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Popular States</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Telangana Jobs</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Andhra Pradesh Jobs</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Tamil Nadu Jobs</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Karnataka Jobs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Connect With Us</h4>
+                    <div class="space-y-2">
+                        <button class="block bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors w-full">📧 Email Alerts</button>
+                        <button class="block bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition-colors w-full">💬 WhatsApp</button>
+                        <button class="block bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors w-full">📱 Telegram</button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2024 GovJobsHub. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample data
+        const jobsData = [
+            {
+                id: 1,
+                title: "Telangana Police Constable Recruitment 2024",
+                department: "Telangana State Police",
+                state: "Telangana",
+                category: "Police",
+                startDate: "2024-01-15",
+                endDate: "2024-02-15",
+                eligibility: "10+2, Age: 18-25 years",
+                salary: "₹25,000 - ₹35,000",
+                vacancies: 5000,
+                isNew: true,
+                isHot: true
+            },
+            {
+                id: 2,
+                title: "Railway Group D Recruitment 2024",
+                department: "Indian Railways",
+                state: "Central",
+                category: "Railway",
+                startDate: "2024-01-20",
+                endDate: "2024-02-20",
+                eligibility: "10th Pass, Age: 18-33 years",
+                salary: "₹18,000 - ₹22,000",
+                vacancies: 15000,
+                isNew: true,
+                isHot: true
+            },
+            {
+                id: 3,
+                title: "Andhra Pradesh Teacher Recruitment 2024",
+                department: "AP Education Department",
+                state: "Andhra Pradesh",
+                category: "Teaching",
+                startDate: "2024-01-10",
+                endDate: "2024-02-10",
+                eligibility: "B.Ed, Age: 21-35 years",
+                salary: "₹30,000 - ₹45,000",
+                vacancies: 8000,
+                isNew: false,
+                isHot: true
+            },
+            {
+                id: 4,
+                title: "SSC CGL 2024 Notification",
+                department: "Staff Selection Commission",
+                state: "Central",
+                category: "SSC",
+                startDate: "2024-01-25",
+                endDate: "2024-02-25",
+                eligibility: "Graduation, Age: 18-32 years",
+                salary: "₹25,000 - ₹80,000",
+                vacancies: 12000,
+                isNew: true,
+                isHot: true
+            },
+            {
+                id: 5,
+                title: "Karnataka Bank PO Recruitment 2024",
+                department: "Karnataka Bank",
+                state: "Karnataka",
+                category: "Banking",
+                startDate: "2024-01-12",
+                endDate: "2024-02-12",
+                eligibility: "Graduation, Age: 21-30 years",
+                salary: "₹35,000 - ₹55,000",
+                vacancies: 2500,
+                isNew: false,
+                isHot: false
+            },
+            {
+                id: 6,
+                title: "Tamil Nadu Forest Guard Recruitment 2024",
+                department: "TN Forest Department",
+                state: "Tamil Nadu",
+                category: "Forest",
+                startDate: "2024-01-18",
+                endDate: "2024-02-18",
+                eligibility: "10+2, Age: 18-28 years",
+                salary: "₹20,000 - ₹30,000",
+                vacancies: 3000,
+                isNew: true,
+                isHot: false
+            }
+        ];
+
+        const statesData = [
+            { name: "Telangana", jobs: 45, emoji: "🏛️" },
+            { name: "Andhra Pradesh", jobs: 38, emoji: "🏛️" },
+            { name: "Tamil Nadu", jobs: 52, emoji: "🏛️" },
+            { name: "Karnataka", jobs: 41, emoji: "🏛️" },
+            { name: "Kerala", jobs: 29, emoji: "🏛️" },
+            { name: "Maharashtra", jobs: 67, emoji: "🏛️" },
+            { name: "Gujarat", jobs: 34, emoji: "🏛️" },
+            { name: "Rajasthan", jobs: 43, emoji: "🏛️" },
+            { name: "Uttar Pradesh", jobs: 89, emoji: "🏛️" },
+            { name: "West Bengal", jobs: 36, emoji: "🏛️" },
+            { name: "Bihar", jobs: 28, emoji: "🏛️" },
+            { name: "Central Govt", jobs: 156, emoji: "🇮🇳" }
+        ];
+
+        const categoriesData = [
+            { name: "Police & Defence", jobs: 78, emoji: "👮", color: "bg-red-500" },
+            { name: "Railway", jobs: 45, emoji: "🚂", color: "bg-blue-500" },
+            { name: "Banking", jobs: 32, emoji: "🏦", color: "bg-green-500" },
+            { name: "Teaching", jobs: 67, emoji: "👨‍🏫", color: "bg-purple-500" },
+            { name: "SSC", jobs: 89, emoji: "📋", color: "bg-orange-500" },
+            { name: "UPSC", jobs: 23, emoji: "🎯", color: "bg-indigo-500" },
+            { name: "Healthcare", jobs: 41, emoji: "🏥", color: "bg-pink-500" },
+            { name: "Engineering", jobs: 35, emoji: "⚙️", color: "bg-gray-500" }
+        ];
+
+        const qualificationsData = [
+            { name: "10th Pass", jobs: 89, emoji: "📚", color: "bg-blue-500", description: "High School Certificate" },
+            { name: "12th Pass", jobs: 156, emoji: "🎓", color: "bg-green-500", description: "Higher Secondary Certificate" },
+            { name: "Graduation", jobs: 234, emoji: "🎯", color: "bg-purple-500", description: "Bachelor's Degree" },
+            { name: "Post Graduation", jobs: 78, emoji: "👨‍🎓", color: "bg-indigo-500", description: "Master's Degree" },
+            { name: "ITI/Diploma", jobs: 67, emoji: "⚙️", color: "bg-orange-500", description: "Technical Qualification" },
+            { name: "B.Ed/Teaching", jobs: 45, emoji: "👨‍🏫", color: "bg-red-500", description: "Education Degree" },
+            { name: "Engineering", jobs: 123, emoji: "🔧", color: "bg-gray-600", description: "Technical Degree" },
+            { name: "Medical", jobs: 34, emoji: "🏥", color: "bg-pink-500", description: "Medical Qualification" },
+            { name: "Law", jobs: 23, emoji: "⚖️", color: "bg-yellow-600", description: "Legal Qualification" }
+        ];
+
+        const resultsData = [
+            { title: "Telangana Police Constable Result 2024", date: "2024-01-20", type: "Result", status: "New" },
+            { title: "Railway Group D Admit Card 2024", date: "2024-01-18", type: "Admit Card", status: "New" },
+            { title: "SSC CGL Tier 1 Result 2024", date: "2024-01-15", type: "Result", status: "Updated" },
+            { title: "AP Teacher Recruitment Admit Card", date: "2024-01-12", type: "Admit Card", status: "" },
+            { title: "Karnataka Bank PO Interview List", date: "2024-01-10", type: "Interview", status: "" },
+            { title: "TN Forest Guard Physical Test Date", date: "2024-01-08", type: "Notification", status: "" }
+        ];
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            renderTopJobs();
+            renderStateLinks();
+            renderStatesGrid();
+            renderCategoriesGrid();
+            renderQualificationsGrid();
+            renderResultsGrid();
+            populateFilterDropdowns();
+            setupEventListeners();
+        });
+
+        function renderTopJobs() {
+            const grid = document.getElementById('topJobsGrid');
+            const topJobs = jobsData.filter(job => job.isHot).slice(0, 6);
+            
+            grid.innerHTML = topJobs.map(job => `
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover cursor-pointer" onclick="openJobModal(${job.id})">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex items-center space-x-2">
+                            ${job.isNew ? '<span class="bg-green-500 text-white px-2 py-1 rounded-full text-xs">NEW</span>' : ''}
+                            ${job.isHot ? '<span class="bg-red-500 text-white px-2 py-1 rounded-full text-xs">HOT</span>' : ''}
+                        </div>
+                        <span class="text-gray-500 text-sm">${job.state}</span>
+                    </div>
+                    <h4 class="font-bold text-lg text-gray-800 mb-2 line-clamp-2">${job.title}</h4>
+                    <p class="text-gray-600 mb-2">🏛️ ${job.department}</p>
+                    <p class="text-gray-600 mb-2">💰 ${job.salary}</p>
+                    <p class="text-gray-600 mb-4">👥 ${job.vacancies.toLocaleString()} Vacancies</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">📅 Last Date: ${formatDate(job.endDate)}</span>
+                        <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm">View Details</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderStateLinks() {
+            const grid = document.getElementById('stateLinksGrid');
+            
+            grid.innerHTML = statesData.map(state => `
+                <button class="bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-all card-hover text-center" onclick="filterByState('${state.name}')">
+                    <div class="text-2xl mb-2">${state.emoji}</div>
+                    <h4 class="font-semibold text-gray-800 text-sm mb-1">${state.name}</h4>
+                    <span class="text-blue-600 text-xs">${state.jobs} Jobs</span>
+                </button>
+            `).join('');
+        }
+
+        function renderStatesGrid() {
+            const grid = document.getElementById('statesGrid');
+            
+            grid.innerHTML = statesData.map(state => `
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover cursor-pointer" onclick="filterByState('${state.name}')">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-3xl">${state.emoji}</span>
+                            <div>
+                                <h4 class="font-bold text-xl text-gray-800">${state.name}</h4>
+                                <p class="text-gray-600">${state.jobs} Active Jobs</p>
+                            </div>
+                        </div>
+                        <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-semibold">${state.jobs}</span>
+                    </div>
+                    <button class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors">View All Jobs</button>
+                </div>
+            `).join('');
+        }
+
+        function renderCategoriesGrid() {
+            const grid = document.getElementById('categoriesGrid');
+            
+            grid.innerHTML = categoriesData.map(category => `
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover cursor-pointer" onclick="filterByCategory('${category.name}')">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="${category.color} text-white p-3 rounded-lg text-2xl">${category.emoji}</div>
+                            <div>
+                                <h4 class="font-bold text-xl text-gray-800">${category.name}</h4>
+                                <p class="text-gray-600">${category.jobs} Open Positions</p>
+                            </div>
+                        </div>
+                        <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm font-semibold">${category.jobs}</span>
+                    </div>
+                    <button class="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-2 rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all">Explore Jobs</button>
+                </div>
+            `).join('');
+        }
+
+        function renderQualificationsGrid() {
+            const grid = document.getElementById('qualificationsGrid');
+            
+            grid.innerHTML = qualificationsData.map(qualification => `
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover cursor-pointer" onclick="filterByQualification('${qualification.name}')">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="${qualification.color} text-white p-3 rounded-lg text-2xl">${qualification.emoji}</div>
+                            <div>
+                                <h4 class="font-bold text-xl text-gray-800">${qualification.name}</h4>
+                                <p class="text-gray-500 text-sm mb-1">${qualification.description}</p>
+                                <p class="text-gray-600">${qualification.jobs} Available Jobs</p>
+                            </div>
+                        </div>
+                        <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-semibold">${qualification.jobs}</span>
+                    </div>
+                    <button class="w-full bg-gradient-to-r from-green-500 to-blue-600 text-white py-2 rounded-lg hover:from-green-600 hover:to-blue-700 transition-all">View Jobs</button>
+                </div>
+            `).join('');
+        }
+
+        function renderResultsGrid() {
+            const grid = document.getElementById('resultsGrid');
+            
+            grid.innerHTML = resultsData.map(result => `
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover cursor-pointer">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex items-center space-x-2">
+                            ${result.status === 'New' ? '<span class="bg-green-500 text-white px-2 py-1 rounded-full text-xs">NEW</span>' : ''}
+                            ${result.status === 'Updated' ? '<span class="bg-orange-500 text-white px-2 py-1 rounded-full text-xs">UPDATED</span>' : ''}
+                        </div>
+                        <span class="text-gray-500 text-sm">${formatDate(result.date)}</span>
+                    </div>
+                    <h4 class="font-bold text-lg text-gray-800 mb-2">${result.title}</h4>
+                    <p class="text-gray-600 mb-4">📋 ${result.type}</p>
+                    <button class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition-colors">Download / View</button>
+                </div>
+            `).join('');
+        }
+
+        function setupEventListeners() {
+            // Navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const section = this.dataset.section;
+                    showSection(section);
+                    updateActiveNav(this);
+                });
+            });
+
+            // Search functionality
+            document.getElementById('searchBtn').addEventListener('click', performSearch);
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+
+            // Newsletter subscription
+            document.getElementById('subscribeBtn').addEventListener('click', function() {
+                const email = document.getElementById('newsletterEmail').value;
+                if (email) {
+                    alert('🎉 Thank you for subscribing! You will receive daily job alerts at ' + email);
+                    document.getElementById('newsletterEmail').value = '';
+                } else {
+                    alert('Please enter a valid email address');
+                }
+            });
+
+            // Modal functionality
+            document.getElementById('closeModal').addEventListener('click', closeJobModal);
+            document.getElementById('jobModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeJobModal();
+                }
+            });
+
+            // Dark mode toggle
+            document.getElementById('darkModeToggle').addEventListener('click', toggleDarkMode);
+
+            // Filter functionality
+            document.getElementById('applyFilters').addEventListener('click', applyFilters);
+            document.getElementById('clearFilters').addEventListener('click', clearFilters);
+            document.getElementById('showAllJobs').addEventListener('click', showAllJobs);
+        }
+
+        function showSection(sectionName) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById(sectionName + 'Section').classList.remove('hidden');
+        }
+
+        function updateActiveNav(activeBtn) {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-blue-600', 'font-semibold', 'border-b-2', 'border-blue-600');
+                btn.classList.add('text-gray-600');
+            });
+            activeBtn.classList.remove('text-gray-600');
+            activeBtn.classList.add('text-blue-600', 'font-semibold', 'border-b-2', 'border-blue-600');
+        }
+
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            if (query) {
+                const results = jobsData.filter(job => 
+                    job.title.toLowerCase().includes(query) ||
+                    job.department.toLowerCase().includes(query) ||
+                    job.state.toLowerCase().includes(query) ||
+                    job.category.toLowerCase().includes(query)
+                );
+                
+                displayFilteredJobs(results);
+                updateFilterResults(results.length, '', '', '', '');
+                document.getElementById('filterResults').textContent = `Found ${results.length} job${results.length !== 1 ? 's' : ''} matching "${query}"`;
+            }
+        }
+
+        function openJobModal(jobId) {
+            const job = jobsData.find(j => j.id === jobId);
+            if (job) {
+                document.getElementById('modalJobTitle').textContent = job.title;
+                document.getElementById('modalJobContent').innerHTML = `
+                    <div class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h3 class="font-bold text-lg mb-3">📋 Job Details</h3>
+                                <div class="space-y-2 text-gray-600">
+                                    <p><strong>🏛️ Department:</strong> ${job.department}</p>
+                                    <p><strong>📍 State:</strong> ${job.state}</p>
+                                    <p><strong>📂 Category:</strong> ${job.category}</p>
+                                    <p><strong>👥 Vacancies:</strong> ${job.vacancies.toLocaleString()}</p>
+                                    <p><strong>💰 Salary:</strong> ${job.salary}</p>
+                                    <p><strong>🎓 Eligibility:</strong> ${job.eligibility}</p>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-3">📅 Important Dates</h3>
+                                <div class="space-y-2 text-gray-600">
+                                    <p><strong>Application Start:</strong> ${formatDate(job.startDate)}</p>
+                                    <p><strong>Application End:</strong> ${formatDate(job.endDate)}</p>
+                                    <p><strong>Days Remaining:</strong> ${getDaysRemaining(job.endDate)} days</p>
+                                </div>
+                                
+                                <div class="mt-6 space-y-3">
+                                    <button class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition-colors font-semibold">
+                                        🔗 Apply Online (Official Website)
+                                    </button>
+                                    <button class="w-full bg-red-600 text-white py-3 rounded-lg hover:bg-red-700 transition-colors font-semibold">
+                                        📄 Download Official Notification
+                                    </button>
+                                    <button class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold">
+                                        📺 Watch How to Apply Video
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                            <h4 class="font-bold text-yellow-800 mb-2">⚠️ Important Instructions</h4>
+                            <ul class="text-yellow-700 text-sm space-y-1">
+                                <li>• Read the official notification carefully before applying</li>
+                                <li>• Ensure you meet all eligibility criteria</li>
+                                <li>• Keep all required documents ready</li>
+                                <li>• Apply before the last date to avoid disappointment</li>
+                                <li>• Take a printout of your application for future reference</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('jobModal').classList.remove('hidden');
+            }
+        }
+
+        function closeJobModal() {
+            document.getElementById('jobModal').classList.add('hidden');
+        }
+
+        function toggleDarkMode() {
+            alert('🌙 Dark mode feature coming soon! We\'re working on making your browsing experience even better.');
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-IN', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+
+        function getDaysRemaining(endDate) {
+            const today = new Date();
+            const end = new Date(endDate);
+            const diffTime = end - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            return Math.max(0, diffDays);
+        }
+
+        // Filter System Functions
+        function populateFilterDropdowns() {
+            // Populate state filter
+            const stateFilter = document.getElementById('stateFilter');
+            statesData.forEach(state => {
+                const option = document.createElement('option');
+                option.value = state.name;
+                option.textContent = `${state.emoji} ${state.name}`;
+                stateFilter.appendChild(option);
+            });
+
+            // Populate category filter
+            const categoryFilter = document.getElementById('categoryFilter');
+            categoriesData.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category.name;
+                option.textContent = `${category.emoji} ${category.name}`;
+                categoryFilter.appendChild(option);
+            });
+
+            // Populate qualification filter
+            const qualificationFilter = document.getElementById('qualificationFilter');
+            qualificationsData.forEach(qualification => {
+                const option = document.createElement('option');
+                option.value = qualification.name;
+                option.textContent = `${qualification.emoji} ${qualification.name}`;
+                qualificationFilter.appendChild(option);
+            });
+        }
+
+        function applyFilters() {
+            const stateFilter = document.getElementById('stateFilter').value;
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const qualificationFilter = document.getElementById('qualificationFilter').value;
+            const salaryFilter = document.getElementById('salaryFilter').value;
+
+            let filteredJobs = [...jobsData];
+
+            // Apply state filter
+            if (stateFilter) {
+                filteredJobs = filteredJobs.filter(job => job.state === stateFilter);
+            }
+
+            // Apply category filter
+            if (categoryFilter) {
+                filteredJobs = filteredJobs.filter(job => job.category === categoryFilter);
+            }
+
+            // Apply qualification filter (simplified matching)
+            if (qualificationFilter) {
+                filteredJobs = filteredJobs.filter(job => {
+                    const eligibility = job.eligibility.toLowerCase();
+                    const qualification = qualificationFilter.toLowerCase();
+                    
+                    if (qualification.includes('10th')) return eligibility.includes('10th') || eligibility.includes('10+2');
+                    if (qualification.includes('12th')) return eligibility.includes('12th') || eligibility.includes('10+2');
+                    if (qualification.includes('graduation')) return eligibility.includes('graduation') || eligibility.includes('b.ed');
+                    if (qualification.includes('b.ed')) return eligibility.includes('b.ed');
+                    
+                    return true; // Default to show all if no specific match
+                });
+            }
+
+            // Apply salary filter
+            if (salaryFilter) {
+                filteredJobs = filteredJobs.filter(job => {
+                    const salaryText = job.salary.replace(/[₹,\s]/g, '');
+                    const salaryNumbers = salaryText.match(/\d+/g);
+                    if (salaryNumbers && salaryNumbers.length > 0) {
+                        const minSalary = parseInt(salaryNumbers[0]);
+                        
+                        switch (salaryFilter) {
+                            case '0-25000':
+                                return minSalary <= 25000;
+                            case '25000-50000':
+                                return minSalary >= 25000 && minSalary <= 50000;
+                            case '50000-100000':
+                                return minSalary >= 50000 && minSalary <= 100000;
+                            case '100000+':
+                                return minSalary >= 100000;
+                            default:
+                                return true;
+                        }
+                    }
+                    return true;
+                });
+            }
+
+            displayFilteredJobs(filteredJobs);
+            updateFilterResults(filteredJobs.length, stateFilter, categoryFilter, qualificationFilter, salaryFilter);
+        }
+
+        function displayFilteredJobs(jobs) {
+            const filteredSection = document.getElementById('filteredJobsSection');
+            const filteredGrid = document.getElementById('filteredJobsGrid');
+            
+            if (jobs.length === 0) {
+                filteredGrid.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <div class="text-6xl mb-4">😔</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">No Jobs Found</h3>
+                        <p class="text-gray-600 mb-4">Try adjusting your filters to find more opportunities</p>
+                        <button onclick="clearFilters()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            Clear Filters
+                        </button>
+                    </div>
+                `;
+            } else {
+                filteredGrid.innerHTML = jobs.map(job => `
+                    <div class="bg-white rounded-xl shadow-lg p-6 card-hover cursor-pointer" onclick="openJobModal(${job.id})">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center space-x-2">
+                                ${job.isNew ? '<span class="bg-green-500 text-white px-2 py-1 rounded-full text-xs">NEW</span>' : ''}
+                                ${job.isHot ? '<span class="bg-red-500 text-white px-2 py-1 rounded-full text-xs">HOT</span>' : ''}
+                            </div>
+                            <span class="text-gray-500 text-sm">${job.state}</span>
+                        </div>
+                        <h4 class="font-bold text-lg text-gray-800 mb-2 line-clamp-2">${job.title}</h4>
+                        <p class="text-gray-600 mb-2">🏛️ ${job.department}</p>
+                        <p class="text-gray-600 mb-2">💰 ${job.salary}</p>
+                        <p class="text-gray-600 mb-2">🎓 ${job.eligibility}</p>
+                        <p class="text-gray-600 mb-4">👥 ${job.vacancies.toLocaleString()} Vacancies</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">📅 Last Date: ${formatDate(job.endDate)}</span>
+                            <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm">View Details</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            filteredSection.classList.remove('hidden');
+            
+            // Scroll to filtered results
+            filteredSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function updateFilterResults(count, state, category, qualification, salary) {
+            const filterResults = document.getElementById('filterResults');
+            let filterText = `Found ${count} job${count !== 1 ? 's' : ''}`;
+            
+            const activeFilters = [];
+            if (state) activeFilters.push(`State: ${state}`);
+            if (category) activeFilters.push(`Category: ${category}`);
+            if (qualification) activeFilters.push(`Qualification: ${qualification}`);
+            if (salary) activeFilters.push(`Salary: ${salary}`);
+            
+            if (activeFilters.length > 0) {
+                filterText += ` (${activeFilters.join(', ')})`;
+            }
+            
+            filterResults.textContent = filterText;
+        }
+
+        function clearFilters() {
+            document.getElementById('stateFilter').value = '';
+            document.getElementById('categoryFilter').value = '';
+            document.getElementById('qualificationFilter').value = '';
+            document.getElementById('salaryFilter').value = '';
+            document.getElementById('filteredJobsSection').classList.add('hidden');
+            document.getElementById('filterResults').textContent = 'Showing all jobs';
+        }
+
+        function showAllJobs() {
+            clearFilters();
+        }
+
+        // Enhanced filter functions for direct filtering
+        function filterByState(stateName) {
+            document.getElementById('stateFilter').value = stateName;
+            applyFilters();
+        }
+
+        function filterByCategory(categoryName) {
+            document.getElementById('categoryFilter').value = categoryName;
+            applyFilters();
+        }
+
+        function filterByQualification(qualificationName) {
+            document.getElementById('qualificationFilter').value = qualificationName;
+            applyFilters();
+        }
+
+        // Add some interactive animations
+        setInterval(() => {
+            const badges = document.querySelectorAll('.notification-badge');
+            badges.forEach(badge => {
+                badge.style.transform = badge.style.transform === 'scale(1.1)' ? 'scale(1)' : 'scale(1.1)';
+            });
+        }, 2000);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98c1150a02812e8f',t:'MTc2MDA0NjUwNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
